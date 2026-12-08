@@ -1,27 +1,26 @@
 # Customer Shopping Behavior Analysis
 
-A complete end-to-end data analytics project — from raw data to an interactive dashboard — covering data cleaning, exploratory analysis, SQL-based business analysis, and dashboard/reporting deliverables.
+An end-to-end data analytics project, from raw data to an interactive dashboard: data cleaning in Python, business analysis in SQL, and a Power BI dashboard.
 
 ---
 
 ## 📌 Overview
 
-This project analyzes customer shopping behavior using transactional retail data. The goal is to uncover insights into spending patterns, customer segments, product preferences, and subscription behavior in order to support data-driven business decisions.
+This project analyzes customer shopping behavior using retail purchase data. The goal is to understand spending patterns, customer segments, product preferences and subscription behavior, and to turn them into business recommendations.
 
-The workflow covers the full analytics pipeline:
-**Python (EDA & Cleaning) → SQL (Business Analysis) → Power BI (Dashboard) → Report & Presentation**
+**Python (cleaning & feature engineering) → PostgreSQL (business analysis) → Power BI (dashboard)**
 
 ---
 
 ## 🗂️ Dataset
 
-- **Rows:** 3,900 transactions
+- **Rows:** 3,900 customers (one purchase record each)
 - **Columns:** 18
 - **Key features:**
   - Customer demographics (Age, Gender, Location, Subscription Status)
   - Purchase details (Item Purchased, Category, Purchase Amount, Season, Size, Color)
   - Shopping behavior (Discount Applied, Promo Code Used, Previous Purchases, Frequency of Purchases, Review Rating, Shipping Type)
-- **Data quality note:** 37 missing values identified in the Review Rating column and handled during cleaning.
+- **Data quality:** 37 missing values in Review Rating, no duplicate rows or customer IDs
 
 ---
 
@@ -29,122 +28,113 @@ The workflow covers the full analytics pipeline:
 
 | Category | Tools |
 |---|---|
-| Programming | Python (pandas) |
-| Database | PostgreSQL / MySQL / SQL Server |
-| Visualization | Power BI |
-| Presentation | Gamma (exported to PowerPoint) |
+| Programming | Python (pandas, SQLAlchemy) |
+| Database | PostgreSQL |
+| Visualization | Power BI (DAX measures) |
 | Environment | Jupyter Notebook |
 
 ---
 
 ## 🔄 Project Steps
 
-### 1. Data Loading & Exploration
-- Imported the dataset using `pandas`
-- Used `df.info()` and `df.describe()` to understand structure and summary statistics
+### 1. Data Cleaning (Python)
+- Loaded the CSV with pandas and checked structure (`df.info()`), summary statistics and missing values
+- Filled the 37 missing review ratings with the **median rating of each product category**
+- Renamed all columns to snake_case
+- Confirmed that `discount_applied` and `promo_code_used` are identical in all 3,900 rows and dropped `promo_code_used`
 
-### 2. Data Cleaning
-- Identified and imputed missing values in the Review Rating column using the median rating per product category
-- Standardized column names to snake_case for consistency
-- Checked for redundant columns (e.g., verified overlap between Discount Applied and Promo Code Used) and removed duplicates
+### 2. Feature Engineering
+- `age_group`: ages split into four equal-sized groups (Young Adult 18–31, Adult 32–44, Middle-aged 45–57, Senior 58–70)
+- `purchase_frequency_days`: purchase frequency converted to days (e.g. Weekly = 7, Quarterly = 90)
 
-### 3. Feature Engineering
-- Created an `age_group` column by binning customer ages into segments
-- Created a `purchase_frequency_days` column to quantify purchase cadence numerically
+### 3. Database Load
+- Loaded the cleaned DataFrame into a PostgreSQL table called `customer`. The password is typed in when the cell runs and is never stored in the notebook.
 
-### 4. Database Integration
-- Connected the cleaned Python DataFrame to a SQL database (PostgreSQL / MySQL / SQL Server)
-- Loaded the dataset into a relational table for structured querying
+### 4. SQL Analysis
+Ten business questions answered in PostgreSQL:
+1. Revenue and average spend by gender
+2. Discount users who spent more than the average purchase amount
+3. Top 5 products by average review rating
+4. Average purchase amount: Standard vs. Express shipping
+5. Subscribers vs. non-subscribers: customers, average spend, total revenue
+6. Top 5 products by share of discounted purchases
+7. Customer segmentation: New, Returning, Loyal
+8. Top 3 products per category (ties kept with `RANK()`)
+9. Subscription rate among repeat buyers (more than 5 previous purchases)
+10. Revenue and average spend by age group
 
-### 5. SQL Analysis
-Performed business-focused SQL queries to answer key questions, including:
-- Revenue by gender
-- High-spending customers who used discounts
-- Top-rated products
-- Shipping type comparison
-- Subscriber vs. non-subscriber spending behavior
-- Discount-dependent products
-- Customer segmentation (New, Returning, Loyal)
-- Top products per category
-- Repeat buyer and subscription correlation
-- Revenue by age group
-
-### 6. Dashboard Development
-- Built an interactive Power BI dashboard to visualize key metrics and trends
-- Included filters for subscription status, gender, category, and shipping type
-
-### 7. Presentation
-- Created a summary presentation in Gamma for stakeholders (`Customer_Shopping_Behavior_Analysis_1.pptx`)
+### 5. Power BI Dashboard
+- Imports the `public.customer` table from PostgreSQL
+- DAX measures: Number of Customers, Average Purchase Amount, Average Review Rating
+- Slicers for subscription status, gender, category and shipping type
 
 ---
 
 ## 📊 Dashboard
 
-The Power BI dashboard provides an interactive view of:
-- Total customers, average purchase amount, and average review rating
-- Revenue and sales breakdown by category
-- Revenue and sales breakdown by age group
-- Customer distribution by subscription status
+KPI cards, subscription split, revenue and customer counts by category, and revenue and customer counts by age group:
 
 ![Customer Behavior Dashboard](screenshots/dashboard.png)
 
-Filtered to **Clothing** with **Free Shipping**, showing 294 customers, an average purchase of $61.99 and 24.8% subscribers:
+Filtered to **Clothing** with **Free Shipping**: 294 customers, average purchase $61.99, 24.8% subscribers:
 
 ![Dashboard filtered to Clothing and Free Shipping](screenshots/dashboard_filtered.png)
-
-Slicers for subscription status, gender, category and shipping type filter every visual on the page.
-
-**Known issue:** the *Sales by Age Group* chart uses *Sum of customer_id*, so it adds up ID numbers (axis up to 2M) instead of counting customers. Change the field's aggregation to **Count**, or use the `Number of Customers` measure, which is what *Sales by Category* already shows (about 1.7K for Clothing).
 
 ---
 
 ## 📈 Key Results
 
-- Male customers generated significantly higher total revenue than female customers
-- "Loyal" customers make up the majority of the customer base (~80%)
-- Young Adults contributed the highest revenue among all age groups
-- Certain products (e.g., Hat, Sneakers, Coat) show strong dependency on discounts to drive sales
-- Non-subscribers generate a larger share of total revenue than subscribers, despite similar average spend
+| Question | Result |
+|---|---|
+| Revenue by gender | Men bring in $157,890 vs. $75,191 from women, but only because they are 68% of customers. Average spend per customer is almost the same (women $60.25, men $59.54). |
+| Revenue by age group | Average spend is about $59–60 in every age group. Young Adults lead total revenue ($62,143) because they are the largest group. |
+| Customer segments | New (1–10 previous purchases): 784 · Returning (11–30): 1,567 · Loyal (31–50): 1,549 |
+| Subscriptions | 27% of customers subscribe. Subscribers spend slightly less per purchase ($59.49 vs. $59.87). |
+| Repeat buyers | 27.6% of repeat buyers subscribe, the same rate as all customers, so buying often does not go together with subscribing. |
+| Discounts | Hat (50.0%), Sneakers (49.7%) and Coat (49.1%) have the highest share of discounted purchases. |
+| Shipping | Express customers spend a little more on average than Standard ($60.48 vs. $58.46). |
+| Ratings | Top rated: Gloves (3.86), Sandals (3.84), Boots (3.82). All products sit between 3.6 and 3.9. |
 
 ---
 
 ## 💡 Business Recommendations
 
-- **Boost subscriptions** by promoting exclusive member benefits
-- **Strengthen loyalty programs** to convert returning customers into loyal customers
-- **Review discount strategy** to protect margins on discount-dependent products
-- **Prioritize top-rated and best-selling products** in marketing campaigns
-- **Target high-revenue age groups** with tailored marketing efforts
+- **Rethink the subscription offer:** subscribers don't spend more per purchase, so test benefits that raise basket size before pushing sign-ups.
+- **Grow the Loyal segment:** target the 1,567 Returning customers with rewards that move them past 30 purchases.
+- **Review discounts on Hats, Sneakers and Coats:** about half of these sales are discounted, so check whether the discounts protect margin.
+- **Target by behavior, not age or gender:** spend per customer barely differs between groups, while shipping choice and discount use separate customers more clearly.
+
+---
+
+## ⚠️ Data Notes
+
+This is a public practice dataset, and it has some patterns that real data would not:
+
+- No female customer has a discount or a subscription, so filtering the dashboard to Female + Subscribed shows no data.
+- "Bi-Weekly" and "Fortnightly", and "Quarterly" and "Every 3 Months", mean the same thing. `purchase_frequency_days` maps each pair to the same value.
+- Accessories such as jewelry and backpacks also have clothing sizes (S–XL).
+- There is no purchase date, so the analysis has no time trends (only Season).
 
 ---
 
 ## ▶️ How to Run
 
 ### Prerequisites
-- Python 3.x
-- Jupyter Notebook (via Anaconda recommended)
-- PostgreSQL / MySQL / SQL Server installed and running
+- Python 3 with Jupyter (Anaconda recommended)
+- PostgreSQL with a database called `customer_behavior`
 - Power BI Desktop
 
-### Setup
+### Steps
 
 ```bash
-# Clone the repository
 git clone https://github.com/ramaalmoujahed/Power_BI.git
 cd Power_BI/Customer_Shopping_Behavior_Analysis
-
-# Install required Python packages (PostgreSQL driver; use pymysql or pyodbc for MySQL / SQL Server)
 pip install pandas sqlalchemy psycopg2-binary jupyter
 ```
 
-### Running the Analysis
-
-1. Open `Customer_Shopping_Behavior_Analysis.ipynb` and run the data cleaning and EDA cells. The notebook reads `customer_shopping_behavior.csv` from the same folder.
-2. Create a database named `customer_behavior`, then fill in your own connection details (username, password, host, port) in the database cell. The notebook has cells for PostgreSQL, MySQL and SQL Server: run only the one you use.
-3. Run that cell to load the cleaned DataFrame into a table called `customer`.
-4. Run the queries in `customer_shopping_behavior.sql` against the database. They use PostgreSQL syntax, e.g. `::numeric` casts and `LIMIT`.
-5. Open `customer_behavior_dashboard.pbix` in Power BI Desktop. It reads the `public.customer` table from PostgreSQL. To refresh, go to **Transform data → Data source settings** and point it to your server.
-6. Open `Customer_Shopping_Behavior_Analysis_1.pptx` for the summary presentation.
+1. Open `customer_shopping_behavior_cleaning.ipynb` and run all cells. It reads `customer_shopping_behavior.csv` from the same folder and asks for your PostgreSQL password in the last cell.
+2. Run the queries in `customer_shopping_behavior.sql` against the `customer` table (PostgreSQL syntax).
+3. Open `customer_behavior_dashboard.pbix` in Power BI Desktop. The data is already saved in the file. To refresh, go to **Transform data → Data source settings** and point it to your own PostgreSQL server.
 
 ---
 
@@ -152,29 +142,18 @@ pip install pandas sqlalchemy psycopg2-binary jupyter
 
 ```
 Customer_Shopping_Behavior_Analysis/
-├── customer_shopping_behavior.csv          raw dataset (3,900 rows × 18 columns)
-├── Customer_Shopping_Behavior_Analysis.ipynb   cleaning, EDA, feature engineering, database load
-├── customer_shopping_behavior.sql          10 business questions in SQL (PostgreSQL)
-├── customer_behavior_dashboard.pbix        Power BI dashboard
-├── Customer_Shopping_Behavior_Analysis_1.pptx  summary presentation
+├── customer_shopping_behavior.csv              raw dataset (3,900 rows × 18 columns)
+├── customer_shopping_behavior_cleaning.ipynb   cleaning, feature engineering, PostgreSQL load
+├── customer_shopping_behavior.sql              10 business questions (PostgreSQL)
+├── customer_behavior_dashboard.pbix            Power BI dashboard
 ├── screenshots/
-│   ├── dashboard.png                       full dashboard
-│   └── dashboard_filtered.png              filtered to Clothing + Free Shipping
+│   ├── dashboard.png                           full dashboard
+│   └── dashboard_filtered.png                  filtered to Clothing + Free Shipping
 └── README.md
 ```
-
-| Missing item | Status |
-|---|---|
-| Written report (PDF) | Mentioned in the project plan but not in the repository |
-
----
-
-## ⚠️ Note on credentials
-
-The database cells use the placeholder `your_password`. Enter your own password locally and don't commit it. Better still, read it from an environment variable, e.g. `os.environ["PGPASSWORD"]`.
 
 ---
 
 ## 📬 Contact
 
-For questions or collaboration opportunities, reach out on [GitHub](https://github.com/ramaalmoujahed).
+For questions or collaboration, reach out on [GitHub](https://github.com/ramaalmoujahed).

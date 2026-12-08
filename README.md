@@ -13,7 +13,7 @@ A collection of end-to-end Power BI dashboards built on business datasets: banki
 | 3 | [Human Resources Analysis](Human%20Resources%20Analysis/) | HR | 3 | 3,520 employees, two dynamic measure selectors, time-intelligence salary comparison, dimension switcher table |
 | 4 | [America Bank Analysis](America_Bank/) | Banking | 4 | ~4K customers, US shape map, balance and loan analysis, dynamic measure and dimension selectors |
 | 5 | [Financials Analysis](Financials-PowerBI-Analysis/) | Finance | 4 | Sales, COGS, margin and profit KPIs, custom tooltip page with sparklines, map and measure selector |
-| 6 | [Customer Shopping Behavior](Customer_Shopping_Behavior_Analysis/) | Retail | 1 | Full pipeline: Python cleaning → PostgreSQL analysis (10 business questions) → Power BI dashboard → presentation |
+| 6 | [Customer Shopping Behavior](Customer_Shopping_Behavior_Analysis/) | Retail | 1 | Full pipeline: Python cleaning → PostgreSQL analysis (10 business questions) → Power BI dashboard |
 
 ## Previews
 
