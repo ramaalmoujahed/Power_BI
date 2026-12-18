@@ -2,7 +2,6 @@
 
 A three-page Power BI report for a gas trading desk. It answers four morning questions: **how full are European gas storages compared with the 90% winter target, how fast is gas being injected or withdrawn, how are LNG imports developing, and where are hub prices?**
 
-The dataset is simulated practice data covering 2024 and 2025. It is not real market data.
 
 ![Storage vs Target](screenshots/01_storage_vs_target.png)
 
