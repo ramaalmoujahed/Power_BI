@@ -1,0 +1,91 @@
+table Imports
+	lineageTag: b5c1cc51-3810-4dab-90c7-213263de4596
+
+	column CargoID
+		dataType: string
+		lineageTag: a0ab2310-a5bd-45c9-8db8-c562efb4af15
+		summarizeBy: none
+		sourceColumn: CargoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadingDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f81e2933-ed18-44a6-bb8b-6f13df659d62
+		summarizeBy: none
+		sourceColumn: LoadingDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ArrivalDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 081ff72a-b9a7-41f3-825b-28317b8156e1
+		summarizeBy: none
+		sourceColumn: ArrivalDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Terminal
+		dataType: string
+		lineageTag: 8af0b92e-cdbf-47c2-a4b4-6ab132da7bdb
+		summarizeBy: none
+		sourceColumn: Terminal
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryCode
+		dataType: string
+		lineageTag: d00f925b-0848-4360-a0ca-abffab911f95
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: dace7b8f-9f71-4103-bc30-e89aa096d8c6
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column VolumeGWh
+		dataType: double
+		lineageTag: 1f4f732f-d599-4b60-9d4d-1774a3e5bff3
+		summarizeBy: sum
+		sourceColumn: VolumeGWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Imports = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\rama\Desktop\CV\practical\final shapping\Gas_Practice_PowerBI.xlsx"), null, true),
+				    Imports_Sheet = Source{[Item="Imports",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Imports_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CargoID", type text}, {"LoadingDate", Int64.Type}, {"ArrivalDate", Int64.Type}, {"Terminal", type text}, {"CountryCode", type text}, {"Origin", type text}, {"VolumeGWh", type text}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"LoadingDate", type date}}, "de-DE"),
+				    #"Changed Type with Locale1" = Table.TransformColumnTypes(#"Changed Type with Locale", {{"ArrivalDate", type date}}, "de-DE"),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type with Locale1", each true),
+				    #"Replaced Value" = Table.ReplaceValue(#"Filtered Rows","GWh","",Replacer.ReplaceText,{"VolumeGWh"}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Replaced Value",{{"VolumeGWh", Text.Trim, type text}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Trimmed Text", each true),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows1",{{"VolumeGWh", type number}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

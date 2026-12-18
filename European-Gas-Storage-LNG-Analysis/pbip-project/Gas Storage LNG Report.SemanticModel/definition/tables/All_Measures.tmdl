@@ -1,0 +1,144 @@
+table All_Measures
+	lineageTag: 52a7ff7a-b330-4ea8-9524-c62ee6abe04d
+
+	measure 'Storage Level' = CALCULATE(SUM('Storage'[StorageTWh]), LASTDATE('Calendar'[Date]))
+		formatString: #,0.0
+		lineageTag: 9658bb00-4e08-446f-80cf-acfd1dfcabff
+
+	measure 'Total Capacity' = SUM('Countries'[CapacityTWh])
+		formatString: 0
+		lineageTag: c3cbd121-4161-4a03-add3-c38a5efe1c14
+
+	measure 'Full %' = DIVIDE([Storage Level], [Total Capacity])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: fa674418-faee-468e-b833-85c07f3e58f0
+
+	measure 'Total Injection' = SUM('Storage'[InjectionTWh])
+		lineageTag: 4a82a561-8b2e-4f92-8150-e047b7e30df8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Withdrawal' = SUM('Storage'[WithdrawalTWh])
+		lineageTag: 16d44ac8-530f-40e7-9bf4-8d2947eb470d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Net Injection' = [Total Injection] - [Total Withdrawal]
+		formatString: #,0.0
+		lineageTag: e6cac005-c03f-440b-a7fd-89b398203247
+
+	measure 'Fill % on 1 Nov' =
+			
+			VAR SelectedYear = MAX('Calendar'[Year])
+			RETURN
+			CALCULATE([Full %], 'Calendar'[Date] = DATE(SelectedYear, 11, 1))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f806ea89-c2d9-4881-aa0c-bc81b9e1dbde
+
+	measure 'Target Fill' = MAX(Targets[TargetFill])
+		formatString: 0%
+		lineageTag: 0ba7d37f-2c11-4bbb-a213-bb29b4319724
+
+	measure 'Gap vs Target (pp)' = ([Fill % on 1 Nov] - [Target Fill]) * 100
+		formatString: 0.00
+		lineageTag: d6d0cea7-9761-4b82-ab63-3a7e2b9b6547
+
+	measure 'Target Status' = IF([Fill % on 1 Nov] >= [Target Fill], "Reached", "Missed")
+		lineageTag: c364205b-6917-4c0a-81b6-6b32ba7280e2
+
+	measure 'Required Fill' = IF(ISBLANK([Fill % on 1 Nov]), BLANK(), [Target Fill] + [Safety Buffer Value] / 100)
+		formatString: 0.0%
+		lineageTag: da5b9697-62f9-4308-a0d7-b24cd942bffc
+
+	measure 'Buffer Gap (pp)' = IF(ISBLANK([Fill % on 1 Nov]), BLANK(), ([Fill % on 1 Nov] - [Required Fill]) * 100)
+		formatString: +0.0;-0.0;0.0
+		lineageTag: f268e1d7-964d-4b02-8ceb-dc6835b2f322
+
+	measure 'Buffer Status' = IF(ISBLANK([Fill % on 1 Nov]), BLANK(), IF([Fill % on 1 Nov] >= [Required Fill], "Safe", "At risk"))
+		lineageTag: cf269ce4-0205-4296-a711-82f773fc25e6
+
+	measure 'LNG Cargoes' = COUNTROWS(Imports)
+		formatString: #,0
+		displayFolder: LNG
+		lineageTag: ad77d77b-804b-4875-b992-9799b62394cc
+
+	measure 'LNG Volume (TWh)' = DIVIDE(SUM(Imports[VolumeGWh]), 1000)
+		formatString: #,0.0
+		displayFolder: LNG
+		lineageTag: 9d69a436-aef7-4173-8e25-761947dd7c7d
+
+	measure 'Avg Cargo (GWh)' = AVERAGE(Imports[VolumeGWh])
+		formatString: #,0
+		displayFolder: LNG
+		lineageTag: 58fd375e-9721-480b-b26d-ef63879b8b98
+
+	measure 'Avg Voyage Days' = AVERAGEX(Imports, DATEDIFF(Imports[LoadingDate], Imports[ArrivalDate], DAY))
+		formatString: 0.0
+		displayFolder: LNG
+		lineageTag: 41362a75-e5b2-4f96-b3af-9925a9a7febb
+
+	measure 'USA Share %' = DIVIDE(CALCULATE(SUM(Imports[VolumeGWh]), Imports[Origin] = "USA"), SUM(Imports[VolumeGWh]))
+		formatString: 0.0%
+		displayFolder: LNG
+		lineageTag: 61fbc28a-f829-451c-bb80-27105fb8aadc
+
+	measure 'Avg Price (EUR/MWh)' = AVERAGE(Prices[Price])
+		formatString: #,0.00
+		displayFolder: Prices
+		lineageTag: cb2a6239-6eca-4ac6-9c83-3cd98fea0b56
+
+	measure 'Latest Price' = VAR d = MAX(Prices[Date]) RETURN CALCULATE(AVERAGE(Prices[Price]), 'Calendar'[Date] = d)
+		formatString: #,0.00
+		displayFolder: Prices
+		lineageTag: 8cb8c558-c367-4101-a46e-e8fc92c24e4e
+
+	measure 'Max Price' = MAXX(VALUES('Calendar'[Date]), CALCULATE(AVERAGE(Prices[Price])))
+		formatString: #,0.00
+		displayFolder: Prices
+		lineageTag: 63dd4405-9032-48f5-a691-5ec721fc864f
+
+	measure 'Min Price' = MINX(VALUES('Calendar'[Date]), CALCULATE(AVERAGE(Prices[Price])))
+		formatString: #,0.00
+		displayFolder: Prices
+		lineageTag: 1993ef87-54fc-430a-9be3-e37d72913354
+
+	measure 'THE-TTF Spread' = CALCULATE(AVERAGE(Prices[Price]), Prices[Hub] = "THE") - CALCULATE(AVERAGE(Prices[Price]), Prices[Hub] = "TTF")
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Prices
+		lineageTag: a7123314-7cb7-4f54-8581-fab35b3e9397
+
+	measure 'Price vs Prev Year %' = VAR cur = [Avg Price (EUR/MWh)] VAR prev = CALCULATE([Avg Price (EUR/MWh)], SAMEPERIODLASTYEAR('Calendar'[Date])) RETURN IF(NOT ISBLANK(prev), DIVIDE(cur - prev, prev))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Prices
+		lineageTag: 63cd65fe-fe1a-4ca3-a733-e964c96958b6
+
+	measure 'Full % Last Year' = CALCULATE([Full %], SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: 0.0%
+		displayFolder: Storage
+		lineageTag: 226514ec-9cdd-41f2-bddb-ae5bff32bec3
+
+	measure 'Target Line' = CALCULATE(MAX(Targets[TargetFill]), REMOVEFILTERS('Calendar'))
+		formatString: 0%
+		displayFolder: Storage
+		lineageTag: 9de59a1b-e49d-4ebf-b2d0-0671fe40d1da
+
+	measure 'Status Color' = IF([Fill % on 1 Nov] >= [Required Fill], "#1E9E6A", "#D64550")
+		displayFolder: Storage
+		lineageTag: ef63114f-7ebb-4ebd-b95d-8a688be77bc9
+
+	measure 'Report Title' = "European Gas Storage & LNG Report " & IF(HASONEVALUE('Calendar'[Year]), VALUES('Calendar'[Year]), "2024-2025")
+		displayFolder: Labels
+		lineageTag: 989d7e6e-79ee-4046-a78e-0d5a128d572c
+
+	partition All_Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

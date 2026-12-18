@@ -1,0 +1,53 @@
+table Countries
+	lineageTag: 2add3894-067a-4e88-839e-91db4616121a
+
+	column CountryCode
+		dataType: string
+		lineageTag: 14b7d0a2-b248-44a5-a925-cbf34ab1c0cf
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 9c873c04-aa50-42ba-9434-af29dd00e863
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 512d7aa6-6356-4775-b731-6879b665edc7
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapacityTWh
+		dataType: int64
+		formatString: 0
+		lineageTag: b99795ce-e312-4a59-b818-e10db575ccd2
+		summarizeBy: sum
+		sourceColumn: CapacityTWh
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Countries = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\rama\Desktop\CV\practical\final shapping\Gas_Practice_PowerBI.xlsx"), null, true),
+				    Countries_Sheet = Source{[Item="Countries",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Countries_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"CountryCode", type text}, {"Country", type text}, {"Region", type text}, {"CapacityTWh", Int64.Type}}),
+				    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Country", Text.Trim, type text}, {"CountryCode", Text.Trim, type text}}),
+				    #"Added Belgium" = Table.Combine({#"Trimmed Text", #table(type table [CountryCode = text, Country = text, Region = text, CapacityTWh = Int64.Type], {{"BE", "Belgium", "North-West", null}})})
+				in
+				    #"Added Belgium"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

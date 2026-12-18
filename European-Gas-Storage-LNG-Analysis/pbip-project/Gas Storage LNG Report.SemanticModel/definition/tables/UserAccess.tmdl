@@ -1,0 +1,35 @@
+table UserAccess
+	lineageTag: d5fa6a70-0847-4bb4-b6f1-1d95c533b862
+
+	column UserEmail
+		dataType: string
+		lineageTag: 62930177-b56f-4725-b2cf-94754db05992
+		summarizeBy: none
+		sourceColumn: UserEmail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: ba75df00-b6a9-45cd-9a85-22f5cbaa4ae0
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition UserAccess = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\rama\Desktop\CV\practical\final shapping\Gas_Practice_PowerBI.xlsx"), null, true),
+				    UserAccess_Sheet = Source{[Item="UserAccess",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(UserAccess_Sheet,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"UserEmail", type text}, {"Region", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

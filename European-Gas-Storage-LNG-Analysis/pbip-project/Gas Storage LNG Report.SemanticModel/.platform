@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Gas Storage LNG Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4f5ce200-44c5-408b-ae7c-cb00c1d47897"
+  }
+}

@@ -1,0 +1,26 @@
+table 'Safety Buffer'
+	lineageTag: afc4e51d-2d77-4022-ae21-976b7153aafd
+
+	measure 'Safety Buffer Value' = SELECTEDVALUE('Safety Buffer'[Safety Buffer], 0)
+		formatString: 0
+		lineageTag: 29c60398-bb7b-4b49-a559-856306335732
+
+	column 'Safety Buffer'
+		formatString: 0
+		lineageTag: f0c47984-9692-4f76-9656-886ddd19c980
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Safety Buffer' = calculated
+		mode: import
+		source = GENERATESERIES(0, 10, 1)
+
+	annotation PBI_Id = 04903bcb22864392b069c3d28c6e467b
+

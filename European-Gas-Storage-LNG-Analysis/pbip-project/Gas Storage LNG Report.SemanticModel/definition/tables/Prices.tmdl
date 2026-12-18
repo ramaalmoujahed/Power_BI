@@ -1,0 +1,50 @@
+table Prices
+	lineageTag: fcce52fc-791c-4983-a99e-85872a278f59
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bf245cbf-757c-42d3-8d4d-83a264afff77
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Hub
+		dataType: string
+		lineageTag: 8741d6f1-9f0f-4fc4-a8bb-00fd84136e11
+		summarizeBy: none
+		sourceColumn: Hub
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: double
+		lineageTag: 2988e56e-8577-43fc-8ade-5c35904b75dc
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Prices = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\rama\Desktop\CV\practical\final shapping\Gas_Practice_PowerBI.xlsx"), null, true),
+				    Prices_Sheet = Source{[Item="Prices",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Prices_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", Int64.Type}, {"TTF", type number}, {"THE", type number}, {"PEG", type number}, {"PSV", type number}}),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type", {{"Date", type date}}, "de-DE"),
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Changed Type with Locale", {"Date"}, "Attribute", "Value"),
+				    #"Renamed Columns" = Table.RenameColumns(#"Unpivoted Other Columns",{{"Attribute", "Hub"}, {"Value", "Price"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

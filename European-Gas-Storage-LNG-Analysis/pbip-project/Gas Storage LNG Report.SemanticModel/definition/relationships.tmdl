@@ -1,0 +1,33 @@
+relationship AutoDetected_276c5868-81ef-458c-82e8-e4d99e9ef3f5
+	fromColumn: Targets.CountryCode
+	toColumn: Countries.CountryCode
+
+relationship 1ee38644-d212-0261-695a-6611eca15f67
+	fromColumn: Imports.CountryCode
+	toColumn: Countries.CountryCode
+
+relationship 27aecd94-84ad-7922-04c9-0f8e7201fb21
+	fromColumn: Storage.CountryCode
+	toColumn: Countries.CountryCode
+
+relationship d10eaa8c-bb00-804c-bb57-3dbe3f373202
+	fromColumn: Prices.Date
+	toColumn: Calendar.Date
+
+relationship f817c729-380a-b31a-ce70-2b8a7bb9c977
+	fromColumn: Storage.Date
+	toColumn: Calendar.Date
+
+relationship c5b90aba-ebdc-2399-8ed5-38dffc52c68a
+	fromColumn: Targets.TargetDate
+	toColumn: Calendar.Date
+
+relationship f614e556-121c-55a7-0491-ae685457b7eb
+	fromColumn: Imports.ArrivalDate
+	toColumn: Calendar.Date
+
+relationship 3daecc74-7c51-ce19-c35b-15f2417f059c
+	isActive: false
+	fromColumn: Imports.LoadingDate
+	toColumn: Calendar.Date
+

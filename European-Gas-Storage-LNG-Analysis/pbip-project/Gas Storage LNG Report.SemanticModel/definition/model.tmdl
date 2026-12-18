@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["UserAccess","Targets","Storage","Prices","Imports","Countries","All_Measures"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table UserAccess
+ref table Targets
+ref table Storage
+ref table Prices
+ref table Imports
+ref table Countries
+ref table All_Measures
+ref table Calendar
+ref table 'Safety Buffer'
+
+ref cultureInfo en-US
+

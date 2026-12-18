@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 158.97278330949084,
+        "y": 76.667725360267625
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 761.085592312725,
+            "y": 529.072056057736
+          },
+          "nodeIndex": "Countries",
+          "nodeLineageTag": "2add3894-067a-4e88-839e-91db4616121a",
+          "size": {
+            "height": 215.461328122689,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 651.28143743553414,
+            "y": 53.396764352213793
+          },
+          "nodeIndex": "Imports",
+          "nodeLineageTag": "b5c1cc51-3810-4dab-90c7-213263de4596",
+          "size": {
+            "height": 279.00532923925573,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 2.8186662944777936,
+            "y": 88.387530352334011
+          },
+          "nodeIndex": "Prices",
+          "nodeLineageTag": "fcce52fc-791c-4983-a99e-85872a278f59",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 364.36085188355361,
+            "y": 50.42322239525118
+          },
+          "nodeIndex": "Storage",
+          "nodeLineageTag": "17c70b32-be7a-4e3b-b7e3-eaab20dc43c9",
+          "size": {
+            "height": 283.43122000000005,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 933.65188331878733,
+            "y": 73.985672971841666
+          },
+          "nodeIndex": "Targets",
+          "nodeLineageTag": "bc5d2d28-8ddb-4e52-b7c7-e195a226ca4a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1040.5316189324685,
+            "y": 822.021164352214
+          },
+          "nodeIndex": "UserAccess",
+          "nodeLineageTag": "d5fa6a70-0847-4bb4-b6f1-1d95c533b862",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1220.2409660367903,
+            "y": 433.28197933069515
+          },
+          "nodeIndex": "All_Measures",
+          "nodeLineageTag": "52a7ff7a-b330-4ea8-9524-c62ee6abe04d",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 159.73714357088443,
+            "y": 496.19585667724357
+          },
+          "nodeIndex": "Calendar",
+          "nodeLineageTag": "4a5c8eb5-533c-4bb2-be2a-bb276ffbe076",
+          "size": {
+            "height": 236.64266182821126,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1501.4222997423126,
+            "y": 354.60671177689846
+          },
+          "nodeIndex": "Safety Buffer",
+          "nodeLineageTag": "afc4e51d-2d77-4022-ae21-976b7153aafd",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 70.955543900968834,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

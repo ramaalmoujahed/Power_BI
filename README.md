@@ -1,6 +1,6 @@
 # Power BI Portfolio
 
-A collection of end-to-end Power BI dashboards built on business datasets: banking, HR, finance, insurance, supply chain and retail. Each project folder contains the `.pbix` report and, where available, the source data, the DAX measures, the extraction queries and screenshots of every report page.
+A collection of end-to-end Power BI dashboards built on business datasets: energy, banking, HR, finance, insurance, supply chain and retail. Each project folder contains the `.pbix` report and, where available, the source data, the DAX measures, the extraction queries and screenshots of every report page.
 
 > All datasets are training, demo or synthetic data. None of them contain real customer, employee or company records.
 
@@ -14,6 +14,7 @@ A collection of end-to-end Power BI dashboards built on business datasets: banki
 | 4 | [America Bank Analysis](America_Bank/) | Banking | 4 | ~4K customers, US shape map, balance and loan analysis, dynamic measure and dimension selectors |
 | 5 | [Financials Analysis](Financials-PowerBI-Analysis/) | Finance | 4 | Sales, COGS, margin and profit KPIs, custom tooltip page with sparklines, map and measure selector |
 | 6 | [Customer Shopping Behavior](Customer_Shopping_Behavior_Analysis/) | Retail | 1 | Full pipeline: Python cleaning → PostgreSQL analysis (10 business questions) → Power BI dashboard |
+| 7 | [European Gas Storage & LNG](European-Gas-Storage-LNG-Analysis/) | Energy | 3 | Storage vs 90% winter target, LNG imports and hub prices, 4 data quality issues fixed in Power Query, what-if safety buffer, Power BI Project (PBIR/TMDL) source |
 
 ## Previews
 
@@ -22,8 +23,8 @@ A collection of end-to-end Power BI dashboards built on business datasets: banki
 | ![SAMSUNG overview](SAMSUNG-PowerBI-Analysis/screenshots/Screenshot%202026-07-29%20184521.png) | ![Insurance dashboard](Insurance-Risk-Claims-Analysis/screenshots/dashboard.png) |
 | **Human Resources** | **America Bank** |
 | ![HR report](Human%20Resources%20Analysis/screenshots/Screenshot%202026-06-24%20230140.png) | ![America Bank report](America_Bank/screenshots/Screenshot%202026-06-24%20222223.png) |
-| **Customer Shopping Behavior** | |
-| ![Customer dashboard](Customer_Shopping_Behavior_Analysis/screenshots/dashboard.png) | |
+| **Customer Shopping Behavior** | **European Gas Storage & LNG** |
+| ![Customer dashboard](Customer_Shopping_Behavior_Analysis/screenshots/dashboard.png) | ![Gas storage report](European-Gas-Storage-LNG-Analysis/screenshots/01_storage_vs_target.png) |
 
 ## Skills demonstrated
 
@@ -48,6 +49,7 @@ Power_BI/
 ├── America_Bank/                        banking dashboard + extracted model
 ├── Financials-PowerBI-Analysis/         financial performance dashboard
 ├── Customer_Shopping_Behavior_Analysis/ Python + SQL + Power BI project
+├── European-Gas-Storage-LNG-Analysis/  energy report + Power BI Project (PBIR/TMDL) source
 └── README.md                            (this file)
 ```
 
